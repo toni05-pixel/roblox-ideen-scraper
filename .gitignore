@@ -1,0 +1,12 @@
+# Geheimnisse
+api_key.txt
+
+# Laufzeitdaten und Ergebnisse
+daten/
+ergebnisse.csv
+scraped roblox ideen.md
+
+# Python
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,84 @@
+﻿ROBLOX-IDEEN-SCRAPER - ANLEITUNG
+=================================
+
+SCHNELLSTART (ohne API-Key)
+---------------------------
+Doppelklick auf starten.bat. Das Programm
+- installiert Python, falls es fehlt (bei einer Frage zu den Bedingungen mit Y bestaetigen),
+- installiert yt-dlp,
+- sammelt 15 Minuten lang Ideen und schreibt sie in die Obsidian-Notiz
+  "scraped roblox ideen".
+Mehr Ideen: einfach spaeter nochmal starten.
+
+Die Variante unten mit start.bat nutzt stattdessen die offizielle YouTube-API
+(braucht einen kostenlosen API-Key, liefert dafuer auch Likes).
+
+Was macht das Programm?
+Es sucht auf YouTube nach Roblox-Story-Shorts wie "In this town everybody ...",
+sammelt die Titel (also die Ideen hinter den Videos) mit Aufrufen und Likes
+und schreibt alles als Notiz "scraped roblox ideen" in deinen Obsidian-Vault.
+Zusaetzlich gibt es die Datei ergebnisse.csv (laesst sich mit Excel oeffnen).
+
+
+SCHRITT 1: Python installieren (nur einmal)
+-------------------------------------------
+1. Gehe auf https://www.python.org/downloads/ und lade Python herunter.
+2. Beim Installieren UNBEDINGT den Haken bei "Add python.exe to PATH" setzen.
+3. Auf "Install Now" klicken.
+
+
+SCHRITT 2: Einen YouTube-API-Key holen (nur einmal, kostenlos)
+---------------------------------------------------------------
+Dafuer brauchst du ein Google-Konto.
+1. Gehe auf https://console.cloud.google.com/ und melde dich an.
+2. Oben auf die Projektauswahl klicken -> "Neues Projekt" -> Name z. B. "Roblox Scraper"
+   -> "Erstellen". Danach das neue Projekt oben auswaehlen.
+3. Im Suchfeld oben "YouTube Data API v3" eingeben, anklicken und auf "Aktivieren" klicken.
+4. Links auf "Anmeldedaten" (Credentials) -> "Anmeldedaten erstellen" -> "API-Schluessel".
+5. Der Key wird angezeigt (eine lange Zeichenkette). Kopieren.
+   Tipp: Bei "Schluessel einschraenken" -> "API-Einschraenkungen" nur
+   "YouTube Data API v3" erlauben. Dann ist er sicherer.
+6. Kopiere api_key.example.txt und nenne die Kopie api_key.txt.
+   Oeffne api_key.txt mit dem Editor, ersetze HIER_DEINEN_KEY_EINFUEGEN durch deinen Key
+   und speichere. (api_key.txt wird von git ignoriert und nie hochgeladen.)
+
+Gib den Key niemandem und lade ihn nirgends hoch.
+
+
+SCHRITT 3: Starten
+------------------
+Doppelklick auf start.bat. Das Programm zeigt an, was es gerade macht.
+Am Ende steht da, wo die Notiz gespeichert wurde. In Obsidian erscheint dann
+links die Notiz "scraped roblox ideen".
+
+
+JEDEN TAG MEHR IDEEN
+--------------------
+Google erlaubt pro Tag nur eine bestimmte Anzahl Anfragen (kostenlos).
+Wenn das Limit erreicht ist, speichert das Programm alles und sagt Bescheid.
+Starte es einfach am naechsten Tag nochmal. Es macht genau da weiter, wo es
+aufgehoert hat, und die Liste wird immer laenger. Doppelte Ideen werden
+automatisch zusammengefasst.
+
+Was das Programm dabei macht:
+1. Es sucht nach Begriffen wie "#inthistown" oder "in this world roblox".
+2. Kanaele, die mehrere solche Videos haben, werden komplett durchsucht.
+   Das bringt die meisten Ideen.
+3. Fuer jedes Video holt es Aufrufe und Likes.
+
+
+EINSTELLUNGEN AENDERN
+---------------------
+Oeffne roblox_ideen_scraper.py mit dem Editor. Ganz oben bei EINSTELLUNGEN kannst du:
+- VAULT_ORDNER: Pfad zu deinem Obsidian-Vault (leer = Notiz landet neben dem Skript)
+- SUCHBEGRIFFE: eigene Suchbegriffe ergaenzen, z. B. "in this hospital roblox"
+- MUSTER: welche Titel als Treffer zaehlen
+
+
+PROBLEME?
+---------
+"Python ist nicht installiert"   -> Schritt 1 nochmal, Haken bei PATH nicht vergessen.
+"Kein API-Key gefunden"          -> api_key.txt pruefen (Schritt 2, Punkt 6).
+"API-Key ist ungueltig"          -> Key nochmal kopieren, keine Leerzeichen davor/danach.
+"API ... nicht aktiviert"        -> Schritt 2, Punkt 3.
+Von vorne anfangen               -> den Ordner "daten" loeschen.

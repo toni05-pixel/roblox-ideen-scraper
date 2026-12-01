@@ -1,0 +1,3 @@
+# Kopiere diese Datei nach api_key.txt und ersetze die naechste Zeile durch deinen YouTube-API-Key.
+# api_key.txt wird von git ignoriert. Alternativ: Umgebungsvariable YT_API_KEY setzen.
+HIER_DEINEN_KEY_EINFUEGEN
